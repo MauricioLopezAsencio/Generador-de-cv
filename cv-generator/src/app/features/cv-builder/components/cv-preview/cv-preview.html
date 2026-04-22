@@ -1,0 +1,11 @@
+<div id="cv-preview-root" class="preview-wrapper">
+  @let cv = cvData();
+  @switch (activeTemplate()) {
+    @case ('modern') {
+      <app-cv-template-modern [cv]="cv" />
+    }
+    @default {
+      <app-cv-template-classic [cv]="cv" />
+    }
+  }
+</div>

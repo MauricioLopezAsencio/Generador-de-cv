@@ -1,0 +1,40 @@
+.array-step {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1rem 0;
+}
+
+.empty-msg {
+  color: var(--mat-sys-on-surface-variant);
+  font-style: italic;
+}
+
+.skills-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.skill-row {
+  display: grid;
+  grid-template-columns: 1fr 160px auto;
+  gap: 0.75rem;
+  align-items: center;
+
+  @media (max-width: 600px) {
+    grid-template-columns: 1fr auto;
+
+    .skill-level {
+      display: none;
+    }
+  }
+}
+
+mat-form-field {
+  width: 100%;
+}
+
+.add-btn {
+  align-self: flex-start;
+}

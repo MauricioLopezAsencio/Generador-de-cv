@@ -1,0 +1,42 @@
+<div class="array-step">
+  @if (itemsArray.length === 0) {
+    <p class="empty-msg">Aún no has agregado habilidades.</p>
+  }
+
+  <div class="skills-grid">
+    @for (item of itemsArray.controls; track $index) {
+      <div class="skill-row" [formGroup]="asGroup(item)">
+        <mat-form-field appearance="outline" class="skill-name">
+          <mat-label>Habilidad</mat-label>
+          <input matInput formControlName="nombre" placeholder="Angular, Python, SQL..." />
+          <mat-error>
+            @if (asGroup(item).get('nombre')?.hasError('required')) { Campo requerido }
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="skill-level">
+          <mat-label>Nivel</mat-label>
+          <mat-select formControlName="nivel">
+            @for (n of niveles; track n.value) {
+              <mat-option [value]="n.value">{{ n.label }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+
+        <button
+          mat-icon-button
+          type="button"
+          aria-label="Eliminar habilidad"
+          (click)="removeItem.emit($index)"
+        >
+          <mat-icon>delete</mat-icon>
+        </button>
+      </div>
+    }
+  </div>
+
+  <button mat-stroked-button type="button" class="add-btn" (click)="addItem.emit()">
+    <mat-icon>add</mat-icon>
+    Agregar habilidad
+  </button>
+</div>

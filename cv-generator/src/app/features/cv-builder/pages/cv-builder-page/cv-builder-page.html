@@ -1,0 +1,114 @@
+<div class="builder-layout">
+  <header class="builder-header">
+    <div class="header-text">
+      <h1 class="builder-title">Generador de CV</h1>
+      <p class="builder-subtitle">Completa cada sección para construir tu CV profesional</p>
+    </div>
+    <div class="header-actions">
+      <button
+        mat-stroked-button
+        class="preview-toggle-btn"
+        (click)="previewOpen.set(!previewOpen())"
+      >
+        <mat-icon>{{ previewOpen() ? 'visibility_off' : 'visibility' }}</mat-icon>
+        {{ previewOpen() ? 'Ocultar vista previa' : 'Ver vista previa' }}
+      </button>
+      <button
+        mat-flat-button
+        class="download-btn"
+        [disabled]="pdfExport.isExporting()"
+        (click)="pdfExport.export()"
+      >
+        <mat-icon>download</mat-icon>
+        @if (pdfExport.isExporting()) {
+          Generando PDF...
+        } @else {
+          Descargar CV
+        }
+      </button>
+    </div>
+  </header>
+
+  <div class="builder-columns" [class.preview-visible]="previewOpen()">
+
+    <!-- ── Panel formulario ── -->
+    <div class="form-panel">
+      <mat-stepper orientation="vertical" [linear]="false" class="cv-stepper">
+
+        <mat-step [stepControl]="personalInfoForm" label="Información personal">
+          <app-personal-info-step [form]="personalInfoForm" />
+          <div class="step-nav">
+            <button mat-flat-button matStepperNext (click)="personalInfoForm.markAllAsTouched()">Siguiente</button>
+          </div>
+        </mat-step>
+
+        <mat-step [stepControl]="experienciaForm" label="Experiencia laboral">
+          <app-experience-step
+            [itemsArray]="experienciaItems"
+            (addItem)="addExperiencia()"
+            (removeItem)="removeExperiencia($event)"
+          />
+          <div class="step-nav">
+            <button mat-stroked-button matStepperPrevious>Anterior</button>
+            <button mat-flat-button matStepperNext (click)="experienciaForm.markAllAsTouched()">Siguiente</button>
+          </div>
+        </mat-step>
+
+        <mat-step [stepControl]="educacionForm" label="Educación">
+          <app-education-step
+            [itemsArray]="educacionItems"
+            (addItem)="addEducacion()"
+            (removeItem)="removeEducacion($event)"
+          />
+          <div class="step-nav">
+            <button mat-stroked-button matStepperPrevious>Anterior</button>
+            <button mat-flat-button matStepperNext (click)="educacionForm.markAllAsTouched()">Siguiente</button>
+          </div>
+        </mat-step>
+
+        <mat-step [stepControl]="habilidadesForm" label="Habilidades">
+          <app-skills-step
+            [itemsArray]="habilidadesItems"
+            (addItem)="addHabilidad()"
+            (removeItem)="removeHabilidad($event)"
+          />
+          <div class="step-nav">
+            <button mat-stroked-button matStepperPrevious>Anterior</button>
+            <button mat-flat-button matStepperNext (click)="habilidadesForm.markAllAsTouched()">Siguiente</button>
+          </div>
+        </mat-step>
+
+        <mat-step [stepControl]="idiomasForm" label="Idiomas">
+          <app-languages-step
+            [itemsArray]="idiomasItems"
+            (addItem)="addIdioma()"
+            (removeItem)="removeIdioma($event)"
+          />
+          <div class="step-nav">
+            <button mat-stroked-button matStepperPrevious>Anterior</button>
+            <button mat-flat-button matStepperNext (click)="idiomasForm.markAllAsTouched()">Siguiente</button>
+          </div>
+        </mat-step>
+
+        <mat-step [stepControl]="certificacionesForm" label="Certificaciones">
+          <app-certifications-step
+            [itemsArray]="certificacionesItems"
+            (addItem)="addCertificacion()"
+            (removeItem)="removeCertificacion($event)"
+          />
+          <div class="step-nav">
+            <button mat-stroked-button matStepperPrevious>Anterior</button>
+          </div>
+        </mat-step>
+
+      </mat-stepper>
+    </div>
+
+    <!-- ── Panel vista previa ── -->
+    <aside class="preview-panel">
+      <app-template-selector />
+      <app-cv-preview />
+    </aside>
+
+  </div>
+</div>

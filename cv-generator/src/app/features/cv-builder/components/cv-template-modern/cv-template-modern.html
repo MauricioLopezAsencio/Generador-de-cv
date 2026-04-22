@@ -1,0 +1,116 @@
+<div class="cv-modern">
+
+  <!-- ── Sidebar ── -->
+  <aside class="cv-sidebar">
+    @if (cv.personalInfo.foto) {
+      <img [src]="cv.personalInfo.foto" class="cv-photo" alt="Foto de perfil" />
+    } @else {
+      <div class="cv-photo-placeholder">{{ initials }}</div>
+    }
+
+    <h1 class="cv-name">{{ cv.personalInfo.nombre || 'Tu nombre' }}</h1>
+
+    <!-- Contacto -->
+    @if (cv.personalInfo.email || cv.personalInfo.telefono || cv.personalInfo.ciudad || cv.personalInfo.linkedin) {
+      <div class="sb-section">
+        <h3 class="sb-title">Contacto</h3>
+        @if (cv.personalInfo.email) { <p class="sb-item">{{ cv.personalInfo.email }}</p> }
+        @if (cv.personalInfo.telefono) { <p class="sb-item">{{ cv.personalInfo.telefono }}</p> }
+        @if (cv.personalInfo.ciudad) { <p class="sb-item">{{ cv.personalInfo.ciudad }}</p> }
+        @if (cv.personalInfo.linkedin) { <p class="sb-item">{{ cv.personalInfo.linkedin }}</p> }
+      </div>
+    }
+
+    <!-- Habilidades -->
+    @if (cv.habilidades.length > 0) {
+      <div class="sb-section">
+        <h3 class="sb-title">Habilidades</h3>
+        @for (skill of cv.habilidades; track $index) {
+          <div class="sb-skill">
+            <span class="sb-skill-name">{{ skill.nombre }}</span>
+            <div class="sb-skill-bar">
+              <div class="sb-skill-fill" [style.width]="skillWidth(skill.nivel)"></div>
+            </div>
+          </div>
+        }
+      </div>
+    }
+
+    <!-- Idiomas -->
+    @if (cv.idiomas.length > 0) {
+      <div class="sb-section">
+        <h3 class="sb-title">Idiomas</h3>
+        @for (lang of cv.idiomas; track $index) {
+          <div class="sb-lang-row">
+            <span>{{ lang.idioma }}</span>
+            <span class="sb-lang-badge">{{ lang.nivel }}</span>
+          </div>
+        }
+      </div>
+    }
+  </aside>
+
+  <!-- ── Contenido principal ── -->
+  <main class="cv-main">
+
+    <!-- Perfil -->
+    @if (cv.personalInfo.perfil) {
+      <section class="cv-section">
+        <h2 class="cv-section-title">Perfil Profesional</h2>
+        <p class="cv-perfil">{{ cv.personalInfo.perfil }}</p>
+      </section>
+    }
+
+    <!-- Experiencia -->
+    @if (cv.experiencia.length > 0) {
+      <section class="cv-section">
+        <h2 class="cv-section-title">Experiencia Laboral</h2>
+        @for (exp of cv.experiencia; track $index) {
+          <div class="cv-entry">
+            <div class="cv-entry-row">
+              <span class="cv-entry-title">{{ exp.puesto }}</span>
+              <span class="cv-date">{{ expDateRange(exp) }}</span>
+            </div>
+            <div class="cv-entry-sub">{{ exp.empresa }}</div>
+            @if (exp.descripcion) { <p class="cv-entry-desc">{{ exp.descripcion }}</p> }
+          </div>
+        }
+      </section>
+    }
+
+    <!-- Educación -->
+    @if (cv.educacion.length > 0) {
+      <section class="cv-section">
+        <h2 class="cv-section-title">Educación</h2>
+        @for (edu of cv.educacion; track $index) {
+          <div class="cv-entry">
+            <div class="cv-entry-row">
+              <span class="cv-entry-title">{{ edu.titulo }}</span>
+              <span class="cv-date">{{ eduDateRange(edu) }}</span>
+            </div>
+            <div class="cv-entry-sub">
+              {{ edu.institucion }}{{ edu.campo ? ' · ' + edu.campo : '' }}
+            </div>
+          </div>
+        }
+      </section>
+    }
+
+    <!-- Certificaciones -->
+    @if (cv.certificaciones.length > 0) {
+      <section class="cv-section">
+        <h2 class="cv-section-title">Certificaciones</h2>
+        @for (cert of cv.certificaciones; track $index) {
+          <div class="cv-entry">
+            <div class="cv-entry-row">
+              <span class="cv-entry-title">{{ cert.nombre }}</span>
+              @if (cert.fecha) { <span class="cv-date">{{ cert.fecha }}</span> }
+            </div>
+            @if (cert.emisor) { <div class="cv-entry-sub">{{ cert.emisor }}</div> }
+          </div>
+        }
+      </section>
+    }
+
+  </main>
+</div>

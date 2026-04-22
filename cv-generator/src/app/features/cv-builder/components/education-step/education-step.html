@@ -1,0 +1,68 @@
+<div class="array-step">
+  @if (itemsArray.length === 0) {
+    <p class="empty-msg">Aún no has agregado estudios.</p>
+  }
+
+  @for (item of itemsArray.controls; track $index) {
+    <div class="entry-card" [formGroup]="asGroup(item)">
+      <div class="entry-header">
+        <span class="entry-label">Educación {{ $index + 1 }}</span>
+        <button
+          mat-icon-button
+          type="button"
+          aria-label="Eliminar educación"
+          (click)="removeItem.emit($index)"
+        >
+          <mat-icon>delete</mat-icon>
+        </button>
+      </div>
+
+      <div class="form-row">
+        <mat-form-field appearance="outline">
+          <mat-label>Institución</mat-label>
+          <input matInput formControlName="institucion" placeholder="Universidad Nacional" />
+          <mat-error>
+            @if (asGroup(item).get('institucion')?.hasError('required')) { Campo requerido }
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Título</mat-label>
+          <input matInput formControlName="titulo" placeholder="Licenciatura en Sistemas" />
+          <mat-error>
+            @if (asGroup(item).get('titulo')?.hasError('required')) { Campo requerido }
+          </mat-error>
+        </mat-form-field>
+      </div>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Campo de estudio (opcional)</mat-label>
+        <input matInput formControlName="campo" placeholder="Ingeniería de Software" />
+      </mat-form-field>
+
+      <div class="form-row">
+        <mat-form-field appearance="outline">
+          <mat-label>Año inicio</mat-label>
+          <input matInput type="number" formControlName="fechaInicio" placeholder="2018" min="1950" max="2100" />
+          <mat-error>
+            @if (asGroup(item).get('fechaInicio')?.hasError('required')) { Campo requerido }
+          </mat-error>
+        </mat-form-field>
+
+        @if (!asGroup(item).get('actual')?.value) {
+          <mat-form-field appearance="outline">
+            <mat-label>Año fin</mat-label>
+            <input matInput type="number" formControlName="fechaFin" placeholder="2022" min="1950" max="2100" />
+          </mat-form-field>
+        }
+      </div>
+
+      <mat-checkbox formControlName="actual">En curso</mat-checkbox>
+    </div>
+  }
+
+  <button mat-stroked-button type="button" class="add-btn" (click)="addItem.emit()">
+    <mat-icon>add</mat-icon>
+    Agregar educación
+  </button>
+</div>

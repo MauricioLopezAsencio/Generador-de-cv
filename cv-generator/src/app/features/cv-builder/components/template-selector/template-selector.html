@@ -1,0 +1,18 @@
+<div class="selector">
+  <p class="selector-label">Plantilla</p>
+  <div class="templates-row">
+    @for (tpl of templates; track tpl.id) {
+      <button
+        class="tpl-card"
+        [class.active]="activeTemplate() === tpl.id"
+        type="button"
+        [attr.aria-pressed]="activeTemplate() === tpl.id"
+        (click)="select(tpl.id)"
+      >
+        <div [class]="'tpl-thumb thumb-' + tpl.id"></div>
+        <span class="tpl-name">{{ tpl.label }}</span>
+        <span class="tpl-desc">{{ tpl.desc }}</span>
+      </button>
+    }
+  </div>
+</div>

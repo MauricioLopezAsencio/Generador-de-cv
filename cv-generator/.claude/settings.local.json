@@ -1,0 +1,41 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mvn spring-boot:run:*)",
+      "Bash(mvn dependency:tree:*)",
+      "Bash(mvn dependency:build-classpath:*)",
+      "Bash(jar tf:*)",
+      "Bash(netstat:*)",
+      "Bash(taskkill:*)",
+      "Bash(cmd:*)",
+      "Bash(xargs grep -l \"EnableJdbcHttpSession\\\\|SessionRepository\\\\|@EnableSpringHttpSession\")",
+      "mcp__ide__getDiagnostics",
+      "Bash(ls:*)",
+      "Bash(./mvnw compile:*)",
+      "Bash(find /d/casystems/VALIA/VALIA-CORE/src/main/java -name *Rest*.java -o -name *Api*.java)",
+      "Bash(xargs grep:*)",
+      "Bash(del:*)",
+      "Bash(xargs wc:*)",
+      "WebFetch(domain:scoca.casystem.com.mx)",
+      "Bash(curl -s -H \"Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJpZFJvbCI6Niwic2lkIjoiNWFjMDg1OGUtYzc2ZC00YmZhLWI3OWItMGMzNDExMjM4ZjhmIiwic3ViIjoibWxvcGV6IiwiaWF0IjoxNzc1MTYzNjEzLCJleHAiOjE3NzUxNjQ1MTN9.m3Mfz_ye3p8PKmEiUTEGQQ4gt47Vdz3Oj3fYYbq_XUY\" \"https://scoca.casystem.com.mx/api/bitacora/proyectos/byEmpleado/6440\")",
+      "Bash(curl:*)",
+      "Bash(grep -E \"\\\\.\\(java|sql\\)$\")",
+      "PowerShell($env:JAVA_HOME = \"C:\\\\Program Files\\\\Eclipse Adoptium\\\\jdk-21.0.10.7-hotspot\"; cd \"C:\\\\Users\\\\mlopez\\\\IdeaProjects\\\\personal\\\\bt-backend\"; .\\\\mvnw compile -q 2>&1 | Select-Object -Last 15)",
+      "PowerShell($env:JAVA_HOME = \"C:\\\\Program Files\\\\Eclipse Adoptium\\\\jdk-21.0.10.7-hotspot\"; cd \"C:\\\\Users\\\\mlopez\\\\IdeaProjects\\\\personal\\\\bt-backend\"; .\\\\mvnw compile -q 2>&1 | Select-Object -Last 10)",
+      "PowerShell($env:JAVA_HOME = \"C:\\\\Program Files\\\\Eclipse Adoptium\\\\jdk-21.0.10.7-hotspot\"; cd \"C:\\\\Users\\\\mlopez\\\\IdeaProjects\\\\personal\\\\bt-backend\"; .\\\\mvnw compile -q 2>&1 | Select-Object -Last 5)",
+      "Bash(mvn compile *)",
+      "Bash(JAVA_HOME=\"C:/Program Files/Eclipse Adoptium/jdk-17.0.14.7-hotspot\" ./mvnw compile -q)",
+      "Bash(JAVA_HOME=\"/c/Program Files/Eclipse Adoptium/jdk-21.0.10.7-hotspot\" ./mvnw compile -q)",
+      "Bash(mvn clean *)",
+      "Bash(./mvnw clean *)",
+      "Bash(JAVA_HOME=\"/mnt/c/Program Files/Eclipse Adoptium/jdk-17.0.14.7-hotspot\" ./mvnw clean package -DskipTests -q)",
+      "Bash(java -version)",
+      "Bash(JAVA_HOME=\"/c/Program Files/Eclipse Adoptium/jdk-17.0.18.8-hotspot\" ./mvnw clean package -DskipTests -q)",
+      "Bash(ng version *)",
+      "Bash(ng new *)",
+      "Bash(ng add *)",
+      "Bash(npm install *)",
+      "Bash(npx ng *)"
+    ]
+  }
+}

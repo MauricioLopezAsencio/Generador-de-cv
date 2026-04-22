@@ -1,0 +1,11 @@
+:host {
+  display: block;
+}
+
+.preview-wrapper {
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.15);
+  border-radius: 4px;
+  overflow: hidden;
+  max-height: calc(100vh - 220px);
+  overflow-y: auto;
+}
